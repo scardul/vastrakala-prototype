@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vastrakala — App Prototype</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:#2d1a2e;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px;}
+.wrapper{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;justify-content:center;}
+.label{text-align:center;color:#c9a0c0;font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-top:10px;}
+.hint{text-align:center;color:#a080a0;font-size:11px;margin-top:4px;}
+
+/* Phone shell */
+.phone{width:320px;background:#111;border-radius:48px;padding:14px 10px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 1px #333;flex-shrink:0;}
+.notch{width:90px;height:20px;background:#111;border-radius:0 0 14px 14px;margin:0 auto 0;position:relative;z-index:5;}
+.screen{background:#fdf6f0;border-radius:34px;overflow:hidden;height:600px;position:relative;}
+
+/* Screens */
+.s{position:absolute;top:0;left:0;width:100%;height:100%;display:none;flex-direction:column;overflow:hidden;}
+.s.active{display:flex;}
+
+/* Top bar */
+.topbar{padding:18px 18px 14px;color:white;flex-shrink:0;}
+.topbar h2{font-size:19px;font-weight:900;}
+.topbar p{font-size:11px;opacity:.8;margin-top:2px;}
+.back-btn{background:none;border:none;color:rgba(255,255,255,.9);font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;padding:0;margin-bottom:6px;display:inline-flex;align-items:center;gap:4px;}
+
+/* DASHBOARD */
+.dash-bar{background:linear-gradient(135deg,#8b2a6e,#d4527a,#e8856a);}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;flex-shrink:0;}
+.stat{background:white;border-radius:16px;padding:14px 12px;text-align:center;box-shadow:0 2px 12px rgba(139,42,110,.1);}
+.stat .v{font-size:22px;font-weight:900;color:#8b2a6e;line-height:1;}
+.stat .k{font-size:9px;color:#b08090;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:4px;}
+.section-hd{font-size:10px;color:#b08090;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:0 16px 8px;}
+.orders-list{flex:1;overflow-y:auto;}
+.order-row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #f5ede8;cursor:pointer;}
+.order-row:active{background:#fef0ea;}
+.dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.dot.red{background:#e85555;}
+.dot.amber{background:#f5a623;}
+.dot.green{background:#3dba7a;}
+.order-info{flex:1;}
+.order-name{font-size:13px;font-weight:800;color:#2a1a22;}
+.order-sub{font-size:10px;color:#b09090;margin-top:1px;}
+.badge{font-size:9px;font-weight:800;padding:4px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px;}
+.badge.red{background:#fde8e8;color:#c03030;}
+.badge.amber{background:#fff3cc;color:#9a6800;}
+.badge.green{background:#d4f7e8;color:#1a7a4a;}
+.big-btn{margin:12px 16px;padding:17px;border-radius:16px;border:none;font-size:15px;font-weight:900;font-family:'Nunito',sans-serif;color:white;cursor:pointer;background:linear-gradient(135deg,#8b2a6e,#d4527a);width:calc(100% - 32px);letter-spacing:.3px;}
+.big-btn:active{opacity:.8;}
+
+/* CUSTOMERS */
+.cust-bar{background:linear-gradient(135deg,#1a5c7a,#3a9db0);}
+.search-box{padding:10px 16px;flex-shrink:0;}
+.search-input{width:100%;background:white;border:none;border-radius:14px;padding:12px 16px;font-size:13px;font-family:'Nunito',sans-serif;color:#2a1a22;outline:none;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.cust-list{flex:1;overflow-y:auto;}
+.cust-row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #f0eae6;cursor:pointer;}
+.cust-row:active{background:#f0f8fa;}
+.avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0;}
+.av1{background:#fde8f3;color:#8b2a6e;} .av2{background:#e8f5e0;color:#2a6e2a;} .av3{background:#e8eeff;color:#2a2a8b;} .av4{background:#fff3e0;color:#8b5e00;}
+.cust-name2{font-size:13px;font-weight:800;color:#2a1a22;}
+.cust-meta{font-size:10px;color:#b09090;margin-top:2px;}
+.arrow{color:#ccc;font-size:16px;margin-left:auto;}
+.add-cust-btn{margin:12px 16px;padding:14px;border-radius:16px;border:2px dashed #3a9db0;font-size:14px;font-weight:800;font-family:'Nunito',sans-serif;color:#3a9db0;cursor:pointer;background:transparent;width:calc(100% - 32px);}
+
+/* CUSTOMER PROFILE */
+.prof-bar{background:linear-gradient(135deg,#1a5c7a,#3a9db0);}
+.prof-head{display:flex;align-items:center;gap:14px;padding:14px 16px;background:white;border-bottom:1px solid #f0eae6;flex-shrink:0;}
+.prof-avatar{width:54px;height:54px;border-radius:50%;background:#fde8f3;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#8b2a6e;flex-shrink:0;}
+.prof-name{font-size:16px;font-weight:900;color:#2a1a22;}
+.prof-phone{font-size:11px;color:#b09090;margin-top:3px;}
+.prof-body{flex:1;overflow-y:auto;padding:14px 16px;}
+.measure-card{background:linear-gradient(135deg,#f5eeff,#ede8ff);border:1.5px solid #d8c8f8;border-radius:18px;padding:14px;margin-bottom:14px;}
+.measure-title{font-size:10px;color:#6b3fa6;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.m{background:white;border-radius:12px;padding:10px 12px;}
+.m-val{font-size:18px;font-weight:900;color:#2a1a22;}
+.m-key{font-size:9px;color:#b090b0;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;font-weight:700;}
+.hist-title{font-size:10px;color:#b08090;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.hist-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0eae6;}
+.hist-item:last-child{border-bottom:none;}
+.h-name{font-size:12px;font-weight:800;color:#2a1a22;}
+.h-date{font-size:10px;color:#b09090;margin-top:2px;}
+.h-price{font-size:14px;font-weight:900;color:#8b2a6e;}
+.new-order-link{display:block;margin-top:14px;padding:14px;border-radius:16px;border:none;font-size:14px;font-weight:800;font-family:'Nunito',sans-serif;color:white;cursor:pointer;background:linear-gradient(135deg,#8b2a6e,#d4527a);text-align:center;}
+
+/* NEW ORDER */
+.order-bar{background:linear-gradient(135deg,#4a1a7a,#9b52c8);}
+.order-form{flex:1;overflow-y:auto;padding:14px 16px;}
+.field-label{font-size:10px;color:#7a5a6a;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
+.field{background:white;border:1.5px solid #eddde8;border-radius:14px;padding:13px 14px;font-size:13px;font-weight:700;color:#2a1a22;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;cursor:pointer;}
+.field .ph{color:#c0a8b8;font-weight:600;}
+.toggle-row{display:flex;gap:8px;margin-bottom:12px;}
+.toggle{flex:1;padding:12px 6px;border-radius:14px;font-size:12px;font-weight:800;text-align:center;border:2px solid;cursor:pointer;font-family:'Nunito',sans-serif;}
+.toggle.on{background:#fde8f5;border-color:#8b2a6e;color:#8b2a6e;}
+.toggle.off{background:#f8f5f5;border-color:#e0d8d8;color:#c0b0b8;}
+.status-row{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+.schip{padding:8px 12px;border-radius:20px;font-size:10px;font-weight:800;border:1.5px solid;cursor:pointer;font-family:'Nunito',sans-serif;}
+.schip.on{background:#e8f5ff;border-color:#1a7aaa;color:#1a5a8a;}
+.schip.off{background:#f5f5f5;border-color:#e0e0e0;color:#bbb;}
+.save-btn{margin:4px 0 12px;padding:17px;border-radius:16px;border:none;font-size:15px;font-weight:900;font-family:'Nunito',sans-serif;color:white;cursor:pointer;background:linear-gradient(135deg,#4a1a7a,#9b52c8);width:100%;}
+.save-btn:active{opacity:.8;}
+
+/* ANALYTICS */
+.analytics-bar{background:linear-gradient(135deg,#1a4a2a,#2a8a4a);}
+.analytics-body{flex:1;overflow-y:auto;padding:14px 16px;}
+.ana-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.ana-stat{background:white;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.ana-val{font-size:24px;font-weight:900;color:#1a7a3a;}
+.ana-key{font-size:9px;color:#80a090;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-top:4px;}
+.bar-chart{background:white;border-radius:16px;padding:16px;margin-bottom:12px;}
+.bar-title{font-size:10px;color:#80a090;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar-fill{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#3dba7a,#1a7a3a);}
+.bar-mo{font-size:9px;color:#b0c0b8;font-weight:700;}
+.top-items{background:white;border-radius:16px;padding:16px;}
+.ti-title{font-size:10px;color:#80a090;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.ti-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0f5f0;}
+.ti-row:last-child{border-bottom:none;}
+.ti-name{font-size:12px;font-weight:800;color:#2a3a2a;}
+.ti-count{font-size:11px;font-weight:700;color:#2a8a4a;}
+
+/* BOTTOM NAV */
+.bottom-nav{display:flex;background:white;border-top:1px solid #f0e8e8;flex-shrink:0;border-radius:0 0 34px 34px;}
+.nav-btn{flex:1;padding:10px 6px 14px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border:none;background:none;font-family:'Nunito',sans-serif;}
+.nav-btn:active{background:#fdf0f8;}
+.nav-icon{font-size:20px;}
+.nav-label{font-size:9px;font-weight:800;color:#c0a8b8;letter-spacing:.5px;text-transform:uppercase;}
+.nav-btn.active .nav-label{color:#8b2a6e;}
+
+/* Toast */
+.toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:#2a1a22;color:white;padding:11px 22px;border-radius:24px;font-size:12px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;z-index:100;}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen" id="screen">
+
+        <!-- DASHBOARD -->
+        <div class="s active" id="s-dash">
+          <div class="topbar dash-bar">
+            <h2>Vastrakala 🌸</h2>
+            <p>Thursday, 7 May 2026</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="v">12</div><div class="k">Orders This Month</div></div>
+            <div class="stat"><div class="v">₹48,200</div><div class="k">Revenue</div></div>
+            <div class="stat"><div class="v">3</div><div class="k">Ready to Pickup</div></div>
+            <div class="stat"><div class="v">₹6,500</div><div class="k">Pending Payment</div></div>
+          </div>
+          <div class="section-hd">📋 Orders Due Soon</div>
+          <div class="orders-list">
+            <div class="order-row" onclick="go('s-prof')">
+              <div class="dot red"></div>
+              <div class="order-info"><div class="order-name">Meena Rajendran</div><div class="order-sub">Silk Saree Blouse</div></div>
+              <div class="badge red">Overdue</div>
+            </div>
+            <div class="order-row" onclick="go('s-prof')">
+              <div class="dot amber"></div>
+              <div class="order-info"><div class="order-name">Lakshmi Priya</div><div class="order-sub">Anarkali Dress</div></div>
+              <div class="badge amber">Due Today</div>
+            </div>
+            <div class="order-row" onclick="go('s-prof')">
+              <div class="dot green"></div>
+              <div class="order-info"><div class="order-name">Divya Suresh</div><div class="order-sub">Churidar Set</div></div>
+              <div class="badge green">Ready ✓</div>
+            </div>
+            <div class="order-row" onclick="go('s-prof')">
+              <div class="dot amber"></div>
+              <div class="order-info"><div class="order-name">Revathi K.</div><div class="order-sub">Blouse + Skirt Set</div></div>
+              <div class="badge amber">Stitching</div>
+            </div>
+          </div>
+          <button class="big-btn" onclick="go('s-neworder')">＋ New Order</button>
+          <nav class="bottom-nav" id="nav-dash">
+            <button class="nav-btn active" onclick="nav('s-dash',0)"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+            <button class="nav-btn" onclick="nav('s-customers',1)"><span class="nav-icon">👥</span><span class="nav-label">Customers</span></button>
+            <button class="nav-btn" onclick="nav('s-neworder',2)"><span class="nav-icon">➕</span><span class="nav-label">New Order</span></button>
+            <button class="nav-btn" onclick="nav('s-analytics',3)"><span class="nav-icon">📊</span><span class="nav-label">Analytics</span></button>
+          </nav>
+        </div>
+
+        <!-- CUSTOMERS LIST -->
+        <div class="s" id="s-customers">
+          <div class="topbar cust-bar">
+            <h2>Customers 👥</h2>
+            <p>Tap a name to see their profile</p>
+          </div>
+          <div class="search-box"><input class="search-input" placeholder="🔍  Search by name or phone..."></div>
+          <div class="cust-list">
+            <div class="cust-row" onclick="go('s-prof')"><div class="avatar av1">M</div><div><div class="cust-name2">Meena Rajendran</div><div class="cust-meta">📞 98400 12345 · 8 orders</div></div><div class="arrow">›</div></div>
+            <div class="cust-row" onclick="go('s-prof')"><div class="avatar av2">L</div><div><div class="cust-name2">Lakshmi Priya</div><div class="cust-meta">📞 98401 55678 · 4 orders</div></div><div class="arrow">›</div></div>
+            <div class="cust-row" onclick="go('s-prof')"><div class="avatar av3">D</div><div><div class="cust-name2">Divya Suresh</div><div class="cust-meta">📞 94450 33210 · 6 orders</div></div><div class="arrow">›</div></div>
+            <div class="cust-row" onclick="go('s-prof')"><div class="avatar av4">R</div><div><div class="cust-name2">Revathi K.</div><div class="cust-meta">📞 99002 87654 · 2 orders</div></div><div class="arrow">›</div></div>
+            <button class="add-cust-btn" onclick="showToast('➕ Add new customer — coming soon!')">＋ Add New Customer</button>
+          </div>
+          <nav class="bottom-nav" id="nav-customers">
+            <button class="nav-btn" onclick="nav('s-dash',0)"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+            <button class="nav-btn active" onclick="nav('s-customers',1)"><span class="nav-icon">👥</span><span class="nav-label">Customers</span></button>
+            <button class="nav-btn" onclick="nav('s-neworder',2)"><span class="nav-icon">➕</span><span class="nav-label">New Order</span></button>
+            <button class="nav-btn" onclick="nav('s-analytics',3)"><span class="nav-icon">📊</span><span class="nav-label">Analytics</span></button>
+          </nav>
+        </div>
+
+        <!-- CUSTOMER PROFILE -->
+        <div class="s" id="s-prof">
+          <div class="topbar prof-bar">
+            <button class="back-btn" onclick="goBack()">← Back</button>
+            <h2>Customer Profile</h2>
+          </div>
+          <div class="prof-head">
+            <div class="prof-avatar">M</div>
+            <div><div class="prof-name">Meena Rajendran</div><div class="prof-phone">📞 98400 12345 &nbsp;·&nbsp; 8 orders total</div></div>
+          </div>
+          <div class="prof-body">
+            <div class="measure-card">
+              <div class="measure-title">📏 Saved Measurements</div>
+              <div class="measure-grid">
+                <div class="m"><div class="m-val">36"</div><div class="m-key">Bust</div></div>
+                <div class="m"><div class="m-val">28"</div><div class="m-key">Waist</div></div>
+                <div class="m"><div class="m-val">14.5"</div><div class="m-key">Shoulder</div></div>
+                <div class="m"><div class="m-val">15"</div><div class="m-key">Blouse Length</div></div>
+                <div class="m"><div class="m-val">38"</div><div class="m-key">Hip</div></div>
+                <div class="m"><div class="m-val">16"</div><div class="m-key">Sleeve Length</div></div>
+              </div>
+            </div>
+            <div class="hist-title">🧾 Order History</div>
+            <div class="hist-item"><div><div class="h-name">Silk Saree Blouse</div><div class="h-date">Apr 2026 · Delivered</div></div><div class="h-price">₹1,800</div></div>
+            <div class="hist-item"><div><div class="h-name">Anarkali Dress</div><div class="h-date">Feb 2026 · Delivered</div></div><div class="h-price">₹3,200</div></div>
+            <div class="hist-item"><div><div class="h-name">Churidar Set</div><div class="h-date">Dec 2025 · Delivered</div></div><div class="h-price">₹2,600</div></div>
+            <div class="hist-item"><div><div class="h-name">Blouse (Cotton)</div><div class="h-date">Oct 2025 · Delivered</div></div><div class="h-price">₹900</div></div>
+            <button class="new-order-link" onclick="go('s-neworder')">＋ New Order for Meena</button>
+          </div>
+        </div>
+
+        <!-- NEW ORDER FORM -->
+        <div class="s" id="s-neworder">
+          <div class="topbar order-bar">
+            <h2>＋ New Order</h2>
+            <p>Fill in the details below</p>
+          </div>
+          <div class="order-form">
+            <div class="field-label">Customer</div>
+            <div class="field" onclick="go('s-customers')"><span>Lakshmi Priya</span><span>▼</span></div>
+
+            <div class="field-label">Type of Item</div>
+            <div class="toggle-row">
+              <button class="toggle on" onclick="toggleType(this)">✂️ Tailor Made</button>
+              <button class="toggle off" onclick="toggleType(this)">🛍️ Ready Made</button>
+            </div>
+
+            <div class="field-label">What are they ordering?</div>
+            <div class="field"><span>Saree Blouse</span><span>▼</span></div>
+
+            <div class="field-label">Order Status</div>
+            <div class="status-row">
+              <button class="schip on" onclick="toggleStatus(this)">📐 Measuring</button>
+              <button class="schip off" onclick="toggleStatus(this)">🧵 Stitching</button>
+              <button class="schip off" onclick="toggleStatus(this)">✅ Ready</button>
+              <button class="schip off" onclick="toggleStatus(this)">🚚 Delivered</button>
+            </div>
+
+            <div class="field-label">Delivery Date</div>
+            <div class="field"><span>14 May 2026</span><span>📅</span></div>
+
+            <div class="field-label">Total Price (₹)</div>
+            <div class="field"><span>₹ 2,000</span></div>
+
+            <div class="field-label">Advance Paid (₹)</div>
+            <div class="field"><span class="ph">Enter amount...</span></div>
+
+            <button class="save-btn" onclick="showToast('✅ Order saved successfully!')">💾 Save Order</button>
+          </div>
+          <nav class="bottom-nav" id="nav-neworder">
+            <button class="nav-btn" onclick="nav('s-dash',0)"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+            <button class="nav-btn" onclick="nav('s-customers',1)"><span class="nav-icon">👥</span><span class="nav-label">Customers</span></button>
+            <button class="nav-btn active" onclick="nav('s-neworder',2)"><span class="nav-icon">➕</span><span class="nav-label">New Order</span></button>
+            <button class="nav-btn" onclick="nav('s-analytics',3)"><span class="nav-icon">📊</span><span class="nav-label">Analytics</span></button>
+          </nav>
+        </div>
+
+        <!-- ANALYTICS -->
+        <div class="s" id="s-analytics">
+          <div class="topbar analytics-bar">
+            <h2>Analytics 📊</h2>
+            <p>May 2026 overview</p>
+          </div>
+          <div class="analytics-body">
+            <div class="ana-grid">
+              <div class="ana-stat"><div class="ana-val">₹48,200</div><div class="ana-key">This Month</div></div>
+              <div class="ana-stat"><div class="ana-val">12</div><div class="ana-key">Orders</div></div>
+              <div class="ana-stat"><div class="ana-val">₹6,500</div><div class="ana-key">Pending</div></div>
+              <div class="ana-stat"><div class="ana-val">3</div><div class="ana-key">Ready Pickup</div></div>
+            </div>
+            <div class="bar-chart">
+              <div class="bar-title">📈 Revenue — Last 6 Months</div>
+              <div class="bars">
+                <div class="bar-col"><div class="bar-fill" style="height:40px"></div><div class="bar-mo">Dec</div></div>
+                <div class="bar-col"><div class="bar-fill" style="height:52px"></div><div class="bar-mo">Jan</div></div>
+                <div class="bar-col"><div class="bar-fill" style="height:34px"></div><div class="bar-mo">Feb</div></div>
+                <div class="bar-col"><div class="bar-fill" style="height:68px"></div><div class="bar-mo">Mar</div></div>
+                <div class="bar-col"><div class="bar-fill" style="height:58px"></div><div class="bar-mo">Apr</div></div>
+                <div class="bar-col"><div class="bar-fill" style="height:88px;background:linear-gradient(180deg,#f5a623,#e07000)"></div><div class="bar-mo">May</div></div>
+              </div>
+            </div>
+            <div class="top-items">
+              <div class="ti-title">🏆 Top Items Ordered</div>
+              <div class="ti-row"><div class="ti-name">Saree Blouse</div><div class="ti-count">28 orders</div></div>
+              <div class="ti-row"><div class="ti-name">Anarkali Dress</div><div class="ti-count">14 orders</div></div>
+              <div class="ti-row"><div class="ti-name">Churidar Set</div><div class="ti-count">11 orders</div></div>
+              <div class="ti-row"><div class="ti-name">Skirt + Blouse</div><div class="ti-count">7 orders</div></div>
+            </div>
+          </div>
+          <nav class="bottom-nav" id="nav-analytics">
+            <button class="nav-btn" onclick="nav('s-dash',0)"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+            <button class="nav-btn" onclick="nav('s-customers',1)"><span class="nav-icon">👥</span><span class="nav-label">Customers</span></button>
+            <button class="nav-btn" onclick="nav('s-neworder',2)"><span class="nav-icon">➕</span><span class="nav-label">New Order</span></button>
+            <button class="nav-btn active" onclick="nav('s-analytics',3)"><span class="nav-icon">📊</span><span class="nav-label">Analytics</span></button>
+          </nav>
+        </div>
+
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+    <div class="label">Interactive Prototype — tap around!</div>
+    <div class="hint">Try tapping the orders, customers, and bottom navigation</div>
+  </div>
+</div>
+
+<script>
+const screens = ['s-dash','s-customers','s-neworder','s-analytics'];
+let navStack = ['s-dash'];
+
+function go(id){
+  document.querySelectorAll('.s').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  navStack.push(id);
+}
+
+function goBack(){
+  navStack.pop();
+  const prev = navStack[navStack.length-1] || 's-dash';
+  document.querySelectorAll('.s').forEach(s=>s.classList.remove('active'));
+  document.getElementById(prev).classList.add('active');
+}
+
+function nav(id, idx){
+  go(id);
+  navStack = [id];
+  const navIds = ['nav-dash','nav-customers','nav-neworder','nav-analytics'];
+  navIds.forEach(nid=>{
+    const nav = document.getElementById(nid);
+    if(nav) nav.querySelectorAll('.nav-btn').forEach((b,i)=>{
+      b.classList.toggle('active', i===idx);
+    });
+  });
+}
+
+function toggleType(btn){
+  btn.closest('.toggle-row').querySelectorAll('.toggle').forEach(b=>{b.classList.remove('on');b.classList.add('off');});
+  btn.classList.add('on'); btn.classList.remove('off');
+}
+
+function toggleStatus(btn){
+  btn.closest('.status-row').querySelectorAll('.schip').forEach(b=>{b.classList.remove('on');b.classList.add('off');});
+  btn.classList.add('on'); btn.classList.remove('off');
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>{t.classList.remove('show');}, 2000);
+}
+</script>
+</body>
+</html>
