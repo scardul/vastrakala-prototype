@@ -158,11 +158,36 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--te
 
 /* Mobile bottom nav */
 .m-bottom-nav { display: flex; background: white; border-top: 1px solid #f0e8e8; flex-shrink: 0; }
-.m-nav-btn { flex: 1; padding: 10px 6px 14px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; border: none; background: none; font-family: 'Nunito', sans-serif; }
+.m-nav-btn { flex: 1; padding: 8px 2px 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; border: none; background: none; font-family: 'Nunito', sans-serif; }
 .m-nav-btn:active { background: #fdf0f8; }
-.m-nav-icon { font-size: 20px; }
-.m-nav-label { font-size: 9px; font-weight: 800; color: #c0a8b8; letter-spacing: .5px; text-transform: uppercase; }
+.m-nav-icon { font-size: 18px; }
+.m-nav-label { font-size: 8px; font-weight: 800; color: #c0a8b8; letter-spacing: .3px; text-transform: uppercase; }
 .m-nav-btn.active .m-nav-label { color: var(--rose); }
+
+/* Mobile filter chips */
+.m-filter-bar { display: flex; gap: 8px; padding: 10px 14px; overflow-x: auto; flex-shrink: 0; scrollbar-width: none; }
+.m-filter-bar::-webkit-scrollbar { display: none; }
+.m-fchip { padding: 7px 14px; border-radius: 20px; font-size: 11px; font-weight: 800; border: 1.5px solid; cursor: pointer; font-family: 'Nunito', sans-serif; white-space: nowrap; flex-shrink: 0; }
+.m-fchip.on { background: var(--rose-light); border-color: var(--rose); color: var(--rose); }
+.m-fchip.off { background: white; border-color: var(--border); color: var(--text-muted); }
+
+/* Mobile orders list row (richer) */
+.m-orow { padding: 13px 14px; border-bottom: 1px solid #f5ede8; cursor: pointer; }
+.m-orow:active { background: #fef0ea; }
+.m-orow-top { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+.m-orow-name { font-size: 13px; font-weight: 800; color: var(--text); flex: 1; }
+.m-orow-item { font-size: 11px; color: var(--text-muted); }
+.m-orow-bottom { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.m-tailor-tag { font-size: 10px; color: #6b3fa6; background: #f0e8ff; padding: 3px 8px; border-radius: 10px; font-weight: 700; }
+.m-due-tag { font-size: 10px; color: var(--text-muted); font-weight: 600; margin-left: auto; }
+.m-bal-tag { font-size: 10px; font-weight: 800; color: var(--amber); background: var(--amber-light); padding: 3px 8px; border-radius: 10px; }
+
+/* Mobile tailors */
+.m-tailor-row { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-bottom: 1px solid #f0eae6; cursor: pointer; }
+.m-tailor-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #f0e8ff, #e0d0ff); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; color: #6b3fa6; flex-shrink: 0; }
+.m-tailor-name { font-size: 13px; font-weight: 800; color: var(--text); }
+.m-tailor-spec { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+.m-tailor-badge { margin-left: auto; font-size: 10px; font-weight: 800; background: #f0e8ff; color: #6b3fa6; padding: 4px 10px; border-radius: 12px; }
 
 /* ========================================
    DESKTOP LAYOUT (>= 768px)
@@ -294,6 +319,31 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--te
   .d-top-bar-wrap { width: 120px; height: 6px; background: var(--border); border-radius: 10px; }
   .d-top-bar-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--rose-mid), var(--rose)); }
   .d-top-count { font-size: 12px; font-weight: 800; color: var(--rose); width: 60px; text-align: right; }
+
+  /* Desktop filter bar */
+  .d-filter-bar { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .d-fchip { padding: 8px 16px; border-radius: 20px; font-size: 11px; font-weight: 800; border: 1.5px solid; cursor: pointer; font-family: 'Nunito', sans-serif; transition: all .15s; }
+  .d-fchip.on { background: var(--rose-light); border-color: var(--rose); color: var(--rose); }
+  .d-fchip.off { background: white; border-color: var(--border); color: var(--text-muted); }
+
+  /* Desktop orders table */
+  .d-orders-head { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr 1fr; padding: 12px 20px; background: #faf0f5; border-bottom: 1px solid var(--border); }
+  .d-orders-row { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr 1fr; padding: 14px 20px; border-bottom: 1px solid #faf2f5; align-items: center; cursor: pointer; transition: background .1s; }
+  .d-orders-row:hover { background: #fdf8fb; }
+  .d-orders-row:last-child { border-bottom: none; }
+  .d-tailor-pill { font-size: 10px; font-weight: 800; background: #f0e8ff; color: #6b3fa6; padding: 4px 10px; border-radius: 12px; display: inline-block; }
+  .d-bal-pill { font-size: 11px; font-weight: 800; color: var(--amber); }
+
+  /* Desktop tailors */
+  .d-tailor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .d-tailor-card { background: white; border-radius: 18px; padding: 20px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  .d-tailor-av { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #f0e8ff, #e0d0ff); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: #6b3fa6; margin-bottom: 12px; }
+  .d-tailor-name { font-size: 15px; font-weight: 900; color: var(--text); }
+  .d-tailor-spec { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+  .d-tailor-stats { display: flex; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .d-tailor-stat { flex: 1; text-align: center; }
+  .d-tailor-stat .tv { font-size: 18px; font-weight: 900; color: #6b3fa6; }
+  .d-tailor-stat .tk { font-size: 9px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; margin-top: 2px; }
 }
 </style>
 </head>
@@ -322,9 +372,52 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--te
     <button class="m-big-btn" onclick="mNav('neworder',2)">＋ New Order</button>
     <nav class="m-bottom-nav">
       <button class="m-nav-btn active" onclick="mNav('dash',0)"><span class="m-nav-icon">🏠</span><span class="m-nav-label">Home</span></button>
-      <button class="m-nav-btn" onclick="mNav('customers',1)"><span class="m-nav-icon">👥</span><span class="m-nav-label">Customers</span></button>
-      <button class="m-nav-btn" onclick="mNav('neworder',2)"><span class="m-nav-icon">➕</span><span class="m-nav-label">New Order</span></button>
-      <button class="m-nav-btn" onclick="mNav('analytics',3)"><span class="m-nav-icon">📊</span><span class="m-nav-label">Analytics</span></button>
+      <button class="m-nav-btn" onclick="mNav('orders',1)"><span class="m-nav-icon">🧾</span><span class="m-nav-label">Orders</span></button>
+      <button class="m-nav-btn" onclick="mNav('customers',2)"><span class="m-nav-icon">👥</span><span class="m-nav-label">Customers</span></button>
+      <button class="m-nav-btn" onclick="mNav('neworder',3)"><span class="m-nav-icon">➕</span><span class="m-nav-label">New</span></button>
+      <button class="m-nav-btn" onclick="mNav('tailors',4)"><span class="m-nav-icon">🧵</span><span class="m-nav-label">Tailors</span></button>
+    </nav>
+  </div>
+
+  <!-- ORDERS SCREEN (mobile) -->
+  <div id="m-screen-orders" class="m-screen">
+    <div class="m-topbar bar-rose"><h2>Orders 🧾</h2><p>Tap to filter</p></div>
+    <div class="m-filter-bar">
+      <button class="m-fchip on" onclick="mFilter(this)">All</button>
+      <button class="m-fchip off" onclick="mFilter(this)">⚠️ Overdue</button>
+      <button class="m-fchip off" onclick="mFilter(this)">📅 Due Today</button>
+      <button class="m-fchip off" onclick="mFilter(this)">💰 Payment Pending</button>
+      <button class="m-fchip off" onclick="mFilter(this)">✅ Ready</button>
+      <button class="m-fchip off" onclick="mFilter(this)">🧵 Stitching</button>
+    </div>
+    <div class="m-list">
+      <div class="m-orow" onclick="mGo('prof')">
+        <div class="m-orow-top"><div class="dot red"></div><div class="m-orow-name">Meena Rajendran</div><div class="badge red">Overdue</div></div>
+        <div class="m-orow-item">Silk Saree Blouse</div>
+        <div class="m-orow-bottom"><span class="m-tailor-tag">🧵 Kamala</span><span class="m-bal-tag">₹1,200 pending</span><span class="m-due-tag">Due 3 May</span></div>
+      </div>
+      <div class="m-orow" onclick="mGo('prof')">
+        <div class="m-orow-top"><div class="dot amber"></div><div class="m-orow-name">Lakshmi Priya</div><div class="badge amber">Due Today</div></div>
+        <div class="m-orow-item">Anarkali Dress</div>
+        <div class="m-orow-bottom"><span class="m-tailor-tag">🧵 Selvi</span><span class="m-bal-tag">₹800 pending</span><span class="m-due-tag">Due 7 May</span></div>
+      </div>
+      <div class="m-orow" onclick="mGo('prof')">
+        <div class="m-orow-top"><div class="dot green"></div><div class="m-orow-name">Divya Suresh</div><div class="badge green">Ready ✓</div></div>
+        <div class="m-orow-item">Churidar Set</div>
+        <div class="m-orow-bottom"><span class="m-tailor-tag">🧵 Kamala</span><span class="m-due-tag">Due 7 May</span></div>
+      </div>
+      <div class="m-orow" onclick="mGo('prof')">
+        <div class="m-orow-top"><div class="dot amber"></div><div class="m-orow-name">Revathi K.</div><div class="badge amber">Stitching</div></div>
+        <div class="m-orow-item">Blouse + Skirt Set</div>
+        <div class="m-orow-bottom"><span class="m-tailor-tag">🧵 Selvi</span><span class="m-bal-tag">₹2,000 pending</span><span class="m-due-tag">Due 10 May</span></div>
+      </div>
+    </div>
+    <nav class="m-bottom-nav">
+      <button class="m-nav-btn" onclick="mNav('dash',0)"><span class="m-nav-icon">🏠</span><span class="m-nav-label">Home</span></button>
+      <button class="m-nav-btn active" onclick="mNav('orders',1)"><span class="m-nav-icon">🧾</span><span class="m-nav-label">Orders</span></button>
+      <button class="m-nav-btn" onclick="mNav('customers',2)"><span class="m-nav-icon">👥</span><span class="m-nav-label">Customers</span></button>
+      <button class="m-nav-btn" onclick="mNav('neworder',3)"><span class="m-nav-icon">➕</span><span class="m-nav-label">New</span></button>
+      <button class="m-nav-btn" onclick="mNav('tailors',4)"><span class="m-nav-icon">🧵</span><span class="m-nav-label">Tailors</span></button>
     </nav>
   </div>
 
@@ -340,9 +433,10 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--te
     </div>
     <nav class="m-bottom-nav">
       <button class="m-nav-btn" onclick="mNav('dash',0)"><span class="m-nav-icon">🏠</span><span class="m-nav-label">Home</span></button>
-      <button class="m-nav-btn active" onclick="mNav('customers',1)"><span class="m-nav-icon">👥</span><span class="m-nav-label">Customers</span></button>
-      <button class="m-nav-btn" onclick="mNav('neworder',2)"><span class="m-nav-icon">➕</span><span class="m-nav-label">New Order</span></button>
-      <button class="m-nav-btn" onclick="mNav('analytics',3)"><span class="m-nav-icon">📊</span><span class="m-nav-label">Analytics</span></button>
+      <button class="m-nav-btn" onclick="mNav('orders',1)"><span class="m-nav-icon">🧾</span><span class="m-nav-label">Orders</span></button>
+      <button class="m-nav-btn active" onclick="mNav('customers',2)"><span class="m-nav-icon">👥</span><span class="m-nav-label">Customers</span></button>
+      <button class="m-nav-btn" onclick="mNav('neworder',3)"><span class="m-nav-icon">➕</span><span class="m-nav-label">New</span></button>
+      <button class="m-nav-btn" onclick="mNav('tailors',4)"><span class="m-nav-icon">🧵</span><span class="m-nav-label">Tailors</span></button>
     </nav>
   </div>
 
@@ -392,6 +486,8 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--te
         <button class="m-schip off" onclick="mToggleStatus(this)">✅ Ready</button>
         <button class="m-schip off" onclick="mToggleStatus(this)">🚚 Delivered</button>
       </div>
+      <label class="m-field-label">Assign Tailor</label>
+      <div class="m-field"><span>Kamala</span><span>▼</span></div>
       <label class="m-field-label">Delivery Date</label>
       <div class="m-field"><span>14 May 2026</span><span>📅</span></div>
       <label class="m-field-label">Total Price (₹)</label>
@@ -402,9 +498,10 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--te
     </div>
     <nav class="m-bottom-nav">
       <button class="m-nav-btn" onclick="mNav('dash',0)"><span class="m-nav-icon">🏠</span><span class="m-nav-label">Home</span></button>
-      <button class="m-nav-btn" onclick="mNav('customers',1)"><span class="m-nav-icon">👥</span><span class="m-nav-label">Customers</span></button>
-      <button class="m-nav-btn active" onclick="mNav('neworder',2)"><span class="m-nav-icon">➕</span><span class="m-nav-label">New Order</span></button>
-      <button class="m-nav-btn" onclick="mNav('analytics',3)"><span class="m-nav-icon">📊</span><span class="m-nav-label">Analytics</span></button>
+      <button class="m-nav-btn" onclick="mNav('orders',1)"><span class="m-nav-icon">🧾</span><span class="m-nav-label">Orders</span></button>
+      <button class="m-nav-btn" onclick="mNav('customers',2)"><span class="m-nav-icon">👥</span><span class="m-nav-label">Customers</span></button>
+      <button class="m-nav-btn active" onclick="mNav('neworder',3)"><span class="m-nav-icon">➕</span><span class="m-nav-label">New</span></button>
+      <button class="m-nav-btn" onclick="mNav('tailors',4)"><span class="m-nav-icon">🧵</span><span class="m-nav-label">Tailors</span></button>
     </nav>
   </div>
 
@@ -438,9 +535,28 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--te
     </div>
     <nav class="m-bottom-nav">
       <button class="m-nav-btn" onclick="mNav('dash',0)"><span class="m-nav-icon">🏠</span><span class="m-nav-label">Home</span></button>
-      <button class="m-nav-btn" onclick="mNav('customers',1)"><span class="m-nav-icon">👥</span><span class="m-nav-label">Customers</span></button>
-      <button class="m-nav-btn" onclick="mNav('neworder',2)"><span class="m-nav-icon">➕</span><span class="m-nav-label">New Order</span></button>
-      <button class="m-nav-btn active" onclick="mNav('analytics',3)"><span class="m-nav-icon">📊</span><span class="m-nav-label">Analytics</span></button>
+      <button class="m-nav-btn" onclick="mNav('orders',1)"><span class="m-nav-icon">🧾</span><span class="m-nav-label">Orders</span></button>
+      <button class="m-nav-btn" onclick="mNav('customers',2)"><span class="m-nav-icon">👥</span><span class="m-nav-label">Customers</span></button>
+      <button class="m-nav-btn" onclick="mNav('neworder',3)"><span class="m-nav-icon">➕</span><span class="m-nav-label">New</span></button>
+      <button class="m-nav-btn" onclick="mNav('tailors',4)"><span class="m-nav-icon">🧵</span><span class="m-nav-label">Tailors</span></button>
+    </nav>
+  </div>
+
+  <!-- TAILORS SCREEN (mobile) -->
+  <div id="m-screen-tailors" class="m-screen">
+    <div class="m-topbar bar-plum"><h2>Tailors 🧵</h2><p>Your team</p></div>
+    <div class="m-list">
+      <div class="m-tailor-row"><div class="m-tailor-avatar">K</div><div><div class="m-tailor-name">Kamala</div><div class="m-tailor-spec">Blouses · Churidars</div></div><div class="m-tailor-badge">4 active</div></div>
+      <div class="m-tailor-row"><div class="m-tailor-avatar">S</div><div><div class="m-tailor-name">Selvi</div><div class="m-tailor-spec">Dresses · Anarkali</div></div><div class="m-tailor-badge">3 active</div></div>
+      <div class="m-tailor-row"><div class="m-tailor-avatar">R</div><div><div class="m-tailor-name">Rani</div><div class="m-tailor-spec">All types</div></div><div class="m-tailor-badge">2 active</div></div>
+      <button class="m-add-btn" style="border-color:#9b52c8;color:#9b52c8" onclick="showToast('➕ Add tailor — coming soon!')">＋ Add Tailor</button>
+    </div>
+    <nav class="m-bottom-nav">
+      <button class="m-nav-btn" onclick="mNav('dash',0)"><span class="m-nav-icon">🏠</span><span class="m-nav-label">Home</span></button>
+      <button class="m-nav-btn" onclick="mNav('orders',1)"><span class="m-nav-icon">🧾</span><span class="m-nav-label">Orders</span></button>
+      <button class="m-nav-btn" onclick="mNav('customers',2)"><span class="m-nav-icon">👥</span><span class="m-nav-label">Customers</span></button>
+      <button class="m-nav-btn" onclick="mNav('neworder',3)"><span class="m-nav-icon">➕</span><span class="m-nav-label">New</span></button>
+      <button class="m-nav-btn active" onclick="mNav('tailors',4)"><span class="m-nav-icon">🧵</span><span class="m-nav-label">Tailors</span></button>
     </nav>
   </div>
 </div>
@@ -451,8 +567,10 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--te
     <div class="d-logo"><h1>Vastrakala</h1><p>Boutique Manager</p></div>
     <nav class="d-nav">
       <button class="d-nav-btn active" onclick="dNav('dash',this)"><span class="icon">🏠</span> Dashboard</button>
+      <button class="d-nav-btn" onclick="dNav('orders',this)"><span class="icon">🧾</span> Orders</button>
       <button class="d-nav-btn" onclick="dNav('customers',this)"><span class="icon">👥</span> Customers</button>
       <button class="d-nav-btn" onclick="dNav('neworder',this)"><span class="icon">➕</span> New Order</button>
+      <button class="d-nav-btn" onclick="dNav('tailors',this)"><span class="icon">🧵</span> Tailors</button>
       <button class="d-nav-btn" onclick="dNav('analytics',this)"><span class="icon">📊</span> Analytics</button>
     </nav>
     <div class="d-sidebar-bottom">Thursday, 7 May 2026</div>
@@ -462,7 +580,11 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--te
     <!-- Topbars -->
     <div id="d-topbar-dash" class="d-topbar">
       <div class="d-topbar-title">Good morning 🌸</div>
-      <div class="d-topbar-actions"><button class="d-btn-primary" onclick="dNav('neworder', document.querySelectorAll('.d-nav-btn')[2])">＋ New Order</button></div>
+      <div class="d-topbar-actions"><button class="d-btn-primary" onclick="dNav('neworder', document.querySelectorAll('.d-nav-btn')[3])">＋ New Order</button></div>
+    </div>
+    <div id="d-topbar-orders" class="d-topbar" style="display:none">
+      <div class="d-topbar-title">Orders</div>
+      <div class="d-topbar-actions"><button class="d-btn-primary" onclick="dNav('neworder', document.querySelectorAll('.d-nav-btn')[3])">＋ New Order</button></div>
     </div>
     <div id="d-topbar-customers" class="d-topbar" style="display:none">
       <div class="d-topbar-title">Customers</div>
@@ -471,14 +593,67 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--te
     <div id="d-topbar-prof" class="d-topbar" style="display:none">
       <div class="d-topbar-title">Customer Profile</div>
       <div class="d-topbar-actions">
-        <button class="d-btn-primary" onclick="dNav('neworder', document.querySelectorAll('.d-nav-btn')[2])">＋ New Order</button>
+        <button class="d-btn-primary" onclick="dNav('neworder', document.querySelectorAll('.d-nav-btn')[3])">＋ New Order</button>
         <button class="d-btn-outline">✏️ Edit</button>
       </div>
     </div>
     <div id="d-topbar-neworder" class="d-topbar" style="display:none"><div class="d-topbar-title">New Order</div></div>
+    <div id="d-topbar-tailors" class="d-topbar" style="display:none">
+      <div class="d-topbar-title">Tailors</div>
+      <div class="d-topbar-actions"><button class="d-btn-primary" onclick="showToast('➕ Coming soon!')">＋ Add Tailor</button></div>
+    </div>
     <div id="d-topbar-analytics" class="d-topbar" style="display:none"><div class="d-topbar-title">Analytics</div></div>
 
     <div class="d-content">
+
+      <!-- Orders -->
+      <div id="d-screen-orders" class="d-screen">
+        <div class="d-filter-bar">
+          <button class="d-fchip on" onclick="dFilter(this)">All Orders</button>
+          <button class="d-fchip off" onclick="dFilter(this)">⚠️ Overdue</button>
+          <button class="d-fchip off" onclick="dFilter(this)">📅 Due Today</button>
+          <button class="d-fchip off" onclick="dFilter(this)">💰 Payment Pending</button>
+          <button class="d-fchip off" onclick="dFilter(this)">✅ Ready to Pickup</button>
+          <button class="d-fchip off" onclick="dFilter(this)">🧵 Stitching</button>
+        </div>
+        <div class="d-table">
+          <div class="d-orders-head">
+            <span>Customer / Item</span><span>Assigned To</span><span>Status</span><span>Due Date</span><span>Total</span><span>Balance Due</span>
+          </div>
+          <div class="d-orders-row" onclick="dGoProf()">
+            <div class="d-name-cell"><div class="d-avatar-sm av1">M</div><div><div class="d-full-name">Meena Rajendran</div><div class="d-phone">Silk Saree Blouse</div></div></div>
+            <div><span class="d-tailor-pill">Kamala</span></div>
+            <div><span class="badge red">Overdue</span></div>
+            <div class="d-cell-muted">3 May</div>
+            <div class="d-cell">₹1,800</div>
+            <div class="d-bal-pill">₹1,200</div>
+          </div>
+          <div class="d-orders-row" onclick="dGoProf()">
+            <div class="d-name-cell"><div class="d-avatar-sm av2">L</div><div><div class="d-full-name">Lakshmi Priya</div><div class="d-phone">Anarkali Dress</div></div></div>
+            <div><span class="d-tailor-pill">Selvi</span></div>
+            <div><span class="badge amber">Due Today</span></div>
+            <div class="d-cell-muted">7 May</div>
+            <div class="d-cell">₹3,200</div>
+            <div class="d-bal-pill">₹800</div>
+          </div>
+          <div class="d-orders-row" onclick="dGoProf()">
+            <div class="d-name-cell"><div class="d-avatar-sm av3">D</div><div><div class="d-full-name">Divya Suresh</div><div class="d-phone">Churidar Set</div></div></div>
+            <div><span class="d-tailor-pill">Kamala</span></div>
+            <div><span class="badge green">Ready ✓</span></div>
+            <div class="d-cell-muted">7 May</div>
+            <div class="d-cell">₹2,600</div>
+            <div class="d-cell-muted" style="color:var(--green);font-weight:800">Paid ✓</div>
+          </div>
+          <div class="d-orders-row" onclick="dGoProf()">
+            <div class="d-name-cell"><div class="d-avatar-sm av4">R</div><div><div class="d-full-name">Revathi K.</div><div class="d-phone">Blouse + Skirt Set</div></div></div>
+            <div><span class="d-tailor-pill">Selvi</span></div>
+            <div><span class="badge amber">Stitching</span></div>
+            <div class="d-cell-muted">10 May</div>
+            <div class="d-cell">₹3,800</div>
+            <div class="d-bal-pill">₹2,000</div>
+          </div>
+        </div>
+      </div>
 
       <!-- Dashboard -->
       <div id="d-screen-dash" class="d-screen active">
@@ -560,6 +735,7 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--te
             <div class="d-form-group"><label class="d-form-label">Type of Item</label><div class="d-toggle-row"><button class="d-toggle on" onclick="dToggleType(this)">✂️ Tailor Made</button><button class="d-toggle off" onclick="dToggleType(this)">🛍️ Ready Made</button></div></div>
             <div class="d-form-group"><label class="d-form-label">What are they ordering?</label><select class="d-select"><option>Saree Blouse</option><option>Anarkali Dress</option><option>Churidar Set</option><option>Skirt + Blouse</option><option>Other</option></select></div>
             <div class="d-form-group"><label class="d-form-label">Order Status</label><div class="d-status-chips"><button class="d-schip on" onclick="dToggleStatus(this)">📐 Measuring</button><button class="d-schip off" onclick="dToggleStatus(this)">🧵 Stitching</button><button class="d-schip off" onclick="dToggleStatus(this)">✅ Ready</button><button class="d-schip off" onclick="dToggleStatus(this)">🚚 Delivered</button></div></div>
+            <div class="d-form-group"><label class="d-form-label">Assign Tailor</label><select class="d-select"><option>Kamala</option><option>Selvi</option><option>Rani</option></select></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
               <div class="d-form-group"><label class="d-form-label">Delivery Date</label><select class="d-select"><option>14 May 2026</option></select></div>
               <div class="d-form-group"><label class="d-form-label">Total Price (₹)</label><select class="d-select"><option>₹ 2,000</option></select></div>
@@ -577,6 +753,42 @@ body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--te
             <div class="d-summary-row"><span class="d-summary-key">Advance</span><span class="d-summary-val">₹ 500</span></div>
             <div class="d-balance-box"><span class="d-balance-key">Balance Due</span><span class="d-balance-val">₹ 1,500</span></div>
             <button class="d-save-btn" onclick="showToast('✅ Order saved successfully!')">💾 Save Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tailors -->
+      <div id="d-screen-tailors" class="d-screen">
+        <div class="d-tailor-grid">
+          <div class="d-tailor-card">
+            <div class="d-tailor-av">K</div>
+            <div class="d-tailor-name">Kamala</div>
+            <div class="d-tailor-spec">Speciality: Blouses · Churidars</div>
+            <div class="d-tailor-stats">
+              <div class="d-tailor-stat"><div class="tv">4</div><div class="tk">Active Orders</div></div>
+              <div class="d-tailor-stat"><div class="tv">28</div><div class="tk">Total Done</div></div>
+              <div class="d-tailor-stat"><div class="tv">⭐ 4.9</div><div class="tk">Rating</div></div>
+            </div>
+          </div>
+          <div class="d-tailor-card">
+            <div class="d-tailor-av">S</div>
+            <div class="d-tailor-name">Selvi</div>
+            <div class="d-tailor-spec">Speciality: Dresses · Anarkali</div>
+            <div class="d-tailor-stats">
+              <div class="d-tailor-stat"><div class="tv">3</div><div class="tk">Active Orders</div></div>
+              <div class="d-tailor-stat"><div class="tv">19</div><div class="tk">Total Done</div></div>
+              <div class="d-tailor-stat"><div class="tv">⭐ 4.7</div><div class="tk">Rating</div></div>
+            </div>
+          </div>
+          <div class="d-tailor-card">
+            <div class="d-tailor-av">R</div>
+            <div class="d-tailor-name">Rani</div>
+            <div class="d-tailor-spec">Speciality: All types</div>
+            <div class="d-tailor-stats">
+              <div class="d-tailor-stat"><div class="tv">2</div><div class="tk">Active Orders</div></div>
+              <div class="d-tailor-stat"><div class="tv">14</div><div class="tk">Total Done</div></div>
+              <div class="d-tailor-stat"><div class="tv">⭐ 4.8</div><div class="tk">Rating</div></div>
+            </div>
           </div>
         </div>
       </div>
@@ -652,6 +864,10 @@ function mToggleStatus(btn) {
   btn.closest('.m-status-row').querySelectorAll('.m-schip').forEach(b => { b.classList.remove('on'); b.classList.add('off'); });
   btn.classList.add('on'); btn.classList.remove('off');
 }
+function mFilter(btn) {
+  btn.closest('.m-filter-bar').querySelectorAll('.m-fchip').forEach(b => { b.classList.remove('on'); b.classList.add('off'); });
+  btn.classList.add('on'); btn.classList.remove('off');
+}
 
 // ── DESKTOP ──
 function dNav(id, btn) {
@@ -676,6 +892,10 @@ function dToggleType(btn) {
 }
 function dToggleStatus(btn) {
   btn.closest('.d-status-chips').querySelectorAll('.d-schip').forEach(b => { b.classList.remove('on'); b.classList.add('off'); });
+  btn.classList.add('on'); btn.classList.remove('off');
+}
+function dFilter(btn) {
+  btn.closest('.d-filter-bar').querySelectorAll('.d-fchip').forEach(b => { b.classList.remove('on'); b.classList.add('off'); });
   btn.classList.add('on'); btn.classList.remove('off');
 }
 
